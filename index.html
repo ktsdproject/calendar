@@ -17,6 +17,7 @@
     --ink:#1F1F1F;
     --muted:#77736C;
     --line:#D9D4CA;
+    --cut:.35mm solid #BDB7AC;
     --holiday:#C0392B;
     --observe:#3F7A4F;
     --weekend:#5E5A54;
@@ -30,17 +31,17 @@
   .stage{width:297mm;height:210mm;transform-origin:top left}
   .page{
     width:297mm;height:210mm;background:var(--bg);
-    padding:9mm 9mm 8mm;display:flex;flex-direction:column;
+    padding:7mm 8mm 6mm;display:flex;flex-direction:column;
     box-shadow:0 8px 40px rgba(0,0,0,.12);overflow:hidden;
   }
 
   /* ---------- header ---------- */
-  header{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:3mm;border-bottom:.4mm solid var(--ink);margin-bottom:4mm}
+  header{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:2mm;border-bottom:.5mm solid var(--ink);margin-bottom:0}
   .title{display:flex;align-items:baseline;gap:4mm}
-  .year{font-size:40pt;font-weight:700;line-height:1;letter-spacing:-.01em}
+  .year{font-size:30pt;font-weight:700;line-height:1;letter-spacing:-.01em}
   .sub{font-size:13pt;color:var(--muted);line-height:1.2}
-  .right{display:flex;flex-direction:column;align-items:flex-end;gap:1.5mm}
-  .greet{font-size:20pt;font-weight:700;line-height:1.1;color:var(--holiday)}
+  .right{display:flex;flex-direction:column;align-items:flex-end;gap:.5mm}
+  .greet{font-size:17pt;font-weight:700;line-height:1.1;color:var(--holiday)}
   .legend{display:flex;gap:5mm;font-size:11pt;color:var(--ink)}
   .legend span{display:inline-flex;align-items:center;gap:1.6mm}
   .legend i{display:inline-block;width:4mm;height:4mm;border-radius:50%}
@@ -50,28 +51,31 @@
   [contenteditable]:focus{outline:1px dashed var(--muted);outline-offset:2px}
 
   /* ---------- months ---------- */
-  .months{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));column-gap:4mm;row-gap:2mm;min-height:0}
-  .month{display:flex;flex-direction:column;min-height:0}
-  .month h3{font-size:15pt;font-weight:700;line-height:1.15;margin-bottom:1.2mm;display:flex;align-items:baseline;justify-content:space-between}
+  .months{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:0;min-height:0}
+  .month{display:flex;flex-direction:column;min-height:0;padding:2.2mm 4mm 1.5mm;border-right:var(--cut);border-bottom:var(--cut)}
+  .month:nth-child(4n){border-right:none;padding-right:0}
+  .month:nth-child(4n+1){padding-left:0}
+  .month:nth-child(n+9){border-bottom:none}
+  .month h3{font-size:14pt;font-weight:700;line-height:1.1;margin-bottom:.6mm;display:flex;align-items:baseline;justify-content:space-between}
   .month h3 .num{font-size:10pt;font-weight:400;color:var(--muted)}
   .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
-  .dow{font-size:10pt;font-weight:700;color:var(--muted);padding-bottom:.8mm;border-bottom:.3mm solid var(--line);margin-bottom:.8mm}
+  .dow{font-size:10pt;font-weight:700;color:var(--muted);padding-bottom:.3mm;border-bottom:.3mm solid var(--line);margin-bottom:.4mm}
   .dow.sun{color:var(--holiday)}
-  .day{position:relative;height:7.7mm;display:flex;align-items:center;justify-content:center;font-size:12pt;letter-spacing:-.02em;font-weight:400;line-height:1}
-  .day b{width:6.4mm;height:6.4mm;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:inherit;padding-top:.3mm}
+  .day{position:relative;height:5.5mm;display:flex;align-items:center;justify-content:center;font-size:12pt;font-weight:400;line-height:1}
+  .day b{width:5.4mm;height:5.4mm;min-width:max-content;padding-left:.4mm;padding-right:.4mm;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:inherit;padding-top:.3mm}
   .day.we{color:var(--weekend)}
   .day.sun{color:var(--holiday)}
   .day.h b{background:var(--holiday);color:#fff;font-weight:700}
   .day.s b{border:.5mm solid var(--holiday);color:var(--holiday);font-weight:700}
-  .day.o b{border-bottom:.7mm solid var(--observe);border-radius:0;width:4.6mm;font-weight:700;color:var(--observe)}
+  .day.o b{border-bottom:.6mm solid var(--observe);border-radius:0;width:auto;height:4.6mm;font-weight:700;color:var(--observe)}
 
-  .notes{margin-top:1.6mm;font-size:10.5pt;line-height:1.28;color:var(--ink)}
-  .notes div{display:flex;gap:1.6mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .notes .d{min-width:7mm;font-weight:700;color:var(--holiday)}
+  .notes{margin-top:1mm;font-size:9.5pt;line-height:1.22;color:var(--ink);display:grid;grid-template-columns:1fr 1fr;column-gap:1.5mm}
+  .notes div{display:flex;gap:1mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .notes .d{min-width:5.2mm;font-weight:700;color:var(--holiday)}
   .notes .o .d{color:var(--observe)}
   .notes .o .n, .notes .s .n{color:var(--weekend)}
 
-  body.no-observe .day.o b{border:none;width:6.3mm;color:inherit;font-weight:400}
+  body.no-observe .day.o b{border:none;width:5.4mm;color:inherit;font-weight:400}
   body.no-observe .notes .o, body.no-observe .legend .lo-w{display:none}
   body.no-notes .notes{display:none}
   body.no-sun .day.sun, body.no-sun .dow.sun{color:inherit}
@@ -173,12 +177,12 @@ const EVENTS = [
   {m:5, d:[3],        t:'s', n:'ชดเชยวันแรงงาน'},
   {m:5, d:[4],        t:'h', n:'วันฉัตรมงคล'},
   {m:5, d:[20],       t:'h', n:'วันวิสาขบูชา'},
-  {m:6, d:[3],        t:'h', n:'วันเฉลิมฯ พระราชินี'},
+  {m:6, d:[3],        t:'h', n:'วันเฉลิมฯ ราชินี'},
   {m:7, d:[18],       t:'h', n:'วันอาสาฬหบูชา'},
   {m:7, d:[19],       t:'h', n:'วันเข้าพรรษา'},
   {m:7, d:[28],       t:'h', n:'วันเฉลิมฯ ร.10'},
   {m:8, d:[12],       t:'h', n:'วันแม่แห่งชาติ'},
-  {m:10,d:[13],       t:'h', n:'วันนวมินทรมหาราช'},
+  {m:10,d:[13],       t:'h', n:'นวมินทรมหาราช'},
   {m:10,d:[15],       t:'o', n:'วันออกพรรษา'},
   {m:10,d:[23],       t:'h', n:'วันปิยมหาราช'},
   {m:10,d:[25],       t:'s', n:'ชดเชยปิยมหาราช'},
@@ -215,8 +219,9 @@ function render(){
       const title = [ev.h,ev.s,ev.o].filter(Boolean).join(' · ');
       html += `<div class="${cls.join(' ')}"${title?` title="${title}"`:''}><b>${d}</b></div>`;
     }
-    html += '</div><div class="notes">';
-    EVENTS.filter(e => e.m===m+1).forEach(e => {
+    const evs = EVENTS.filter(e => e.m===m+1);
+    html += `</div><div class="notes" style="grid-template-rows:repeat(${Math.max(1,Math.ceil(evs.length/2))},auto);grid-auto-flow:column">`;
+    evs.forEach(e => {
       const d = e.d.length>1 ? `${e.d[0]}–${e.d[e.d.length-1]}` : e.d[0];
       html += `<div class="${e.t}"><span class="d">${d}</span><span class="n">${e.n}</span></div>`;
     });
